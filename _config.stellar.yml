@@ -1,0 +1,115 @@
+logo:
+  subtitle: 'You Only Live Once. | Dum differtur, vita transcurrit.'
+
+# 默认打开
+loading:
+  loading: 正在加载
+  error: 加载失败，请稍后重试！
+
+article:
+  license: '本文由[{author.name}](${author.url})原创，采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 协议，转载请注明出处'
+  share: [link, email, wechat, weibo]
+
+# 侧边栏主功能导航菜单
+menubar:
+  columns: 4
+  items:
+    - id: post # 页面中高亮的 menu_id
+      theme: '#1BCDFC' # 高亮时的颜色，仅 svg 中 fill="currentColor" 时有效
+      icon: solar:documents-bold-duotone # 支持 svg/img 标签，可以定义在 icons.yml 文件中，也支持外部图片的 URL
+      title: 博客 # 标题
+      url: / # 跳转链接，支持相对路径和绝对路径
+    - id: wiki
+      theme: '#3DC550'
+      icon: solar:notebook-bookmark-bold-duotone
+      title: 文档
+      url: /wiki/
+    - id: explore
+      theme: '#FA6400'
+      icon: solar:planet-bold-duotone
+      title: 探索
+      url: /explore/
+    - id: social
+      theme: '#F44336'
+      icon: solar:chat-square-like-bold-duotone
+      title: 社交
+      url: /friends/
+
+comments:
+  service: waline
+  waline:
+    js: https://unpkg.com/@waline/client@v3/dist/waline.js
+    css: https://unpkg.com/@waline/client@v3/dist/waline.css
+    # Waline server address url, you should set this to your own link
+    serverURL: https://waline-comments.perditio.xyz
+    # If false, comment count will only be displayed in post page, not in home page
+    commentCount: true
+    # Pageviews count, Note: You should not enable both `waline.pageview` and `leancloud_visitors`.
+    pageview: false
+
+    # Custom locales
+    locale:
+      placeholder: 写下你的评论...
+
+    # Custom emoji
+    emoji:
+      - https://gcore.jsdelivr.net/gh/norevi/waline-blobcatemojis@1.0/blobs
+      - https://unpkg.com/@waline/emojis@1.1.0/weibo
+      - https://unpkg.com/@waline/emojis@1.1.0/alus
+      - https://unpkg.com/@waline/emojis@1.1.0/bilibili
+      - https://unpkg.com/@waline/emojis@1.1.0/qq
+      - https://unpkg.com/@waline/emojis@1.1.0/tieba
+      - https://unpkg.com/@waline/emojis@1.1.0/tw-emoji
+      - https://unpkg.com/@waline/emojis@1.1.0/bmoji
+
+copycode:
+  enable: true
+  js: /js/plugins/copycode.js
+  default_text: 'Copy' # 按钮显示文字
+  success_text: 'Copied' # 复制成功信息
+
+# 基础依赖
+dependencies:
+  lazyload:
+    js: https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js
+    transition: fade # blur, fade
+    fix_ratio: true # true / false
+
+# 站点主结构树
+site_tree:
+  # -- 列表类页面 -- #
+  # 主页配置
+  home:
+    leftbar: welcome, recent
+    rightbar: ghuser, timeline
+  # 博客列表页配置
+  index_blog:
+    base_dir: blog # 只影响自动生成的页面路径
+    menu_id: post # 未在 front-matter 中指定 menu_id 时，layout 为 post 的页面默认使用这里配置的 menu_id
+    leftbar: welcome, recent # for categories/tags/archives
+    rightbar: ghuser, timeline
+    nav_tabs:  # 近期发布 分类 标签 专栏 归档 and ...
+    # '朋友文章': /friends/rss/
+  # 博客专栏列表页配置
+  index_topic:
+    base_dir: topic # 只影响自动生成的页面路径
+    menu_id: post # 未在 front-matter 中指定 menu_id 时，layout 为 topic 的页面默认使用这里配置的 menu_id
+  # 文档列表页配置
+  index_wiki:
+    base_dir: wiki # 只影响自动生成的页面路径
+    menu_id: wiki # 未在 front-matter 中指定 menu_id 时，layout 为 wiki 的页面默认使用这里配置的 menu_id
+    leftbar: related, recent # for wiki
+    rightbar: ghuser, timeline
+    nav_tabs:
+
+style:
+  text-align: justify
+  font-size:
+    root: 1rem
+    body: 1rem
+    code: 100%
+    codeblock: 100%
+  font-family:
+    body: '"LXGW WenKai Screen", sans-serif'
+    code: 'JetBrains Mono, monospace, sans-serif'
+    codeblock: 'JetBrains Mono, monospace, sans-serif'

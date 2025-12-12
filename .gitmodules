@@ -1,0 +1,3 @@
+[submodule "themes/stellar"]
+	path = themes/stellar
+	url = git@github.com:Perditio-Lost/stellar-perditio.git

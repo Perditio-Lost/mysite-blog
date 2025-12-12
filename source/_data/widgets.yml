@@ -1,0 +1,36 @@
+ghuser:
+  layout: ghuser
+  username: Perditio-Lost
+  avatar: true # show avatar or not
+  menu: true # show menu or not
+
+recent:
+  layout: recent
+  rss: /atom.xml
+  limit: 10 # Count of posts
+
+timeline:
+  layout: timeline
+  title: 近期动态
+  api: https://s.dusays.com/api/v1/memo/all?limit=10
+  type: memos
+  hide: footer
+
+
+#welcome:
+#  layout: markdown
+#  title: welcome
+#  linklist: # 与 linklist 组件写法相同
+#    columns: 1
+#    items:
+#      - icon:
+#        title:
+#        url:
+#  content: |
+#    欢迎来到 [Perditio](https://github.com/xaoxuu/hexo-theme-stellar/) 的 Blog！
+#    <br />
+#    这里是一个使用 **Hexo + Stellar** 搭建的个人博客站点——
+#    <br />
+#    你可以在这里找到我的一些技术文章、文档教学以及其他有趣的内容~
+#  src: # 可以设置外部 md 文件链接
+
